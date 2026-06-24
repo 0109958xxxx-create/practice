@@ -637,10 +637,142 @@
     </main>
 
     <script>
-      const CSV_PATH = "./ocean_fisheries_sample_300_cp949.csv";
+      const DATASETS = {
+        all: {
+          dateStart: "2024-01-03",
+          dateEnd: "2025-12-28",
+          rows: 300,
+          totalCatch: 912.36,
+          totalExport: 1319524,
+          avgSatisfaction: 75.5547,
+          totalIncidents: 141,
+          topPorts: [
+            { key: "앵커리지", value: 501792 },
+            { key: "홋카이도", value: 390339 },
+            { key: "시애틀", value: 382311 },
+            { key: "보스턴", value: 380366 },
+            { key: "샌디에이고", value: 322047 },
+          ],
+          monthly: [
+            { key: "2024-01", value: 50952 },
+            { key: "2024-02", value: 43649 },
+            { key: "2024-03", value: 66201 },
+            { key: "2024-04", value: 49830 },
+            { key: "2024-05", value: 53460 },
+            { key: "2024-06", value: 50691 },
+            { key: "2024-07", value: 65898 },
+            { key: "2024-08", value: 73675 },
+            { key: "2024-09", value: 59014 },
+            { key: "2024-10", value: 50639 },
+            { key: "2024-11", value: 56582 },
+            { key: "2024-12", value: 43474 },
+            { key: "2025-01", value: 34910 },
+            { key: "2025-02", value: 47598 },
+            { key: "2025-03", value: 58793 },
+            { key: "2025-04", value: 60736 },
+            { key: "2025-05", value: 68591 },
+            { key: "2025-06", value: 75992 },
+            { key: "2025-07", value: 54657 },
+            { key: "2025-08", value: 57325 },
+            { key: "2025-09", value: 53006 },
+            { key: "2025-10", value: 60214 },
+            { key: "2025-11", value: 43860 },
+            { key: "2025-12", value: 39777 },
+          ],
+          risk: [
+            { key: "Low", value: 38, rows: 95, rate: 0.4 },
+            { key: "Medium", value: 79, rows: 171, rate: 0.4619883041 },
+            { key: "High", value: 24, rows: 34, rate: 0.7058823529 },
+          ],
+          notes: {
+            topPort: { key: "앵커리지", value: 501792, share: 0.1508441152 },
+            topSpecies: { key: "연어", value: 377846 },
+            topRisk: { key: "Medium", value: 79 },
+          },
+        },
+        2024: {
+          dateStart: "2024-01-03",
+          dateEnd: "2024-12-31",
+          rows: 151,
+          totalCatch: 456.07,
+          totalExport: 664065,
+          avgSatisfaction: 75.9795,
+          totalIncidents: 75,
+          topPorts: [
+            { key: "앵커리지", value: 288234 },
+            { key: "홋카이도", value: 203879 },
+            { key: "마이애미", value: 193401 },
+            { key: "부산항로", value: 192112 },
+            { key: "시애틀", value: 191472 },
+          ],
+          monthly: [
+            { key: "2024-01", value: 50952 },
+            { key: "2024-02", value: 43649 },
+            { key: "2024-03", value: 66201 },
+            { key: "2024-04", value: 49830 },
+            { key: "2024-05", value: 53460 },
+            { key: "2024-06", value: 50691 },
+            { key: "2024-07", value: 65898 },
+            { key: "2024-08", value: 73675 },
+            { key: "2024-09", value: 59014 },
+            { key: "2024-10", value: 50639 },
+            { key: "2024-11", value: 56582 },
+            { key: "2024-12", value: 43474 },
+          ],
+          risk: [
+            { key: "Low", value: 19, rows: 51, rate: 0.3725490196 },
+            { key: "Medium", value: 42, rows: 83, rate: 0.5060240964 },
+            { key: "High", value: 14, rows: 17, rate: 0.8235294118 },
+          ],
+          notes: {
+            topPort: { key: "앵커리지", value: 288234, share: 0.1719782505 },
+            topSpecies: { key: "연어", value: 180273 },
+            topRisk: { key: "Medium", value: 42 },
+          },
+        },
+        2025: {
+          dateStart: "2025-01-04",
+          dateEnd: "2025-12-28",
+          rows: 149,
+          totalCatch: 456.29,
+          totalExport: 655459,
+          avgSatisfaction: 75.1242,
+          totalIncidents: 66,
+          topPorts: [
+            { key: "보스턴", value: 270581 },
+            { key: "앵커리지", value: 213558 },
+            { key: "샌디에이고", value: 193567 },
+            { key: "시애틀", value: 190839 },
+            { key: "홋카이도", value: 186460 },
+          ],
+          monthly: [
+            { key: "2025-01", value: 34910 },
+            { key: "2025-02", value: 47598 },
+            { key: "2025-03", value: 58793 },
+            { key: "2025-04", value: 60736 },
+            { key: "2025-05", value: 68591 },
+            { key: "2025-06", value: 75992 },
+            { key: "2025-07", value: 54657 },
+            { key: "2025-08", value: 57325 },
+            { key: "2025-09", value: 53006 },
+            { key: "2025-10", value: 60214 },
+            { key: "2025-11", value: 43860 },
+            { key: "2025-12", value: 39777 },
+          ],
+          risk: [
+            { key: "Low", value: 19, rows: 44, rate: 0.4318181818 },
+            { key: "Medium", value: 37, rows: 88, rate: 0.4204545455 },
+            { key: "High", value: 10, rows: 17, rate: 0.5882352941 },
+          ],
+          notes: {
+            topPort: { key: "보스턴", value: 270581, share: 0.1639319532 },
+            topSpecies: { key: "연어", value: 197573 },
+            topRisk: { key: "Medium", value: 37 },
+          },
+        },
+      };
 
       const state = {
-        rows: [],
         selectedYear: "all",
       };
 
@@ -658,23 +790,6 @@
         riskSummary: document.querySelector("#riskSummary"),
         policyNotes: document.querySelector("#policyNotes"),
       };
-
-      const numberFields = [
-        "year",
-        "month",
-        "catch_tons",
-        "aquaculture_output_tons",
-        "landing_value_usd",
-        "export_value_usd",
-        "fuel_cost_usd",
-        "water_temp_c",
-        "weather_risk_score",
-        "inspection_count",
-        "violation_count",
-        "safety_incident_count",
-        "plastic_waste_collected_kg",
-        "public_satisfaction_score",
-      ];
 
       const formatters = {
         tons: new Intl.NumberFormat("ko-KR", { maximumFractionDigits: 1 }),
@@ -700,82 +815,16 @@
 
       async function init() {
         try {
-          const rows = await loadCsv();
-          state.rows = rows;
           state.selectedYear = "all";
-          renderYearControls(rows);
+          renderYearControls();
           render();
         } catch (error) {
           renderError(error);
         }
       }
 
-      async function loadCsv() {
-        const response = await fetch(CSV_PATH);
-        if (!response.ok) {
-          throw new Error("CSV 파일을 불러오지 못했습니다.");
-        }
-        const buffer = await response.arrayBuffer();
-        const decoder = new TextDecoder("euc-kr");
-        const text = decoder.decode(buffer);
-        const parsed = parseCsv(text);
-        return parsed.map((row) => {
-          const normalized = { ...row };
-          numberFields.forEach((field) => {
-            normalized[field] = Number(normalized[field]);
-          });
-          normalized.dateObj = new Date(normalized.date);
-          normalized.ym = `${normalized.year}-${String(normalized.month).padStart(2, "0")}`;
-          return normalized;
-        });
-      }
-
-      function parseCsv(text) {
-        const rows = [];
-        let field = "";
-        let row = [];
-        let inQuotes = false;
-
-        for (let i = 0; i < text.length; i += 1) {
-          const char = text[i];
-          const next = text[i + 1];
-
-          if (char === '"' && inQuotes && next === '"') {
-            field += '"';
-            i += 1;
-          } else if (char === '"') {
-            inQuotes = !inQuotes;
-          } else if (char === "," && !inQuotes) {
-            row.push(field);
-            field = "";
-          } else if ((char === "\n" || char === "\r") && !inQuotes) {
-            if (char === "\r" && next === "\n") i += 1;
-            row.push(field);
-            if (row.some((value) => value.length > 0)) rows.push(row);
-            row = [];
-            field = "";
-          } else {
-            field += char;
-          }
-        }
-
-        if (field.length || row.length) {
-          row.push(field);
-          rows.push(row);
-        }
-
-        const [headers, ...records] = rows;
-        return records.map((record) => {
-          const out = {};
-          headers.forEach((header, index) => {
-            out[header] = record[index] ?? "";
-          });
-          return out;
-        });
-      }
-
-      function renderYearControls(rows) {
-        const years = [...new Set(rows.map((row) => row.year))].sort();
+      function renderYearControls() {
+        const years = Object.keys(DATASETS).filter((key) => key !== "all").sort();
         const options = [{ value: "all", label: "전체" }, ...years.map((year) => ({ value: String(year), label: String(year) }))];
         els.yearControls.innerHTML = options
           .map(
@@ -792,19 +841,14 @@
       }
 
       function render() {
-        const rows = getFilteredRows();
+        const data = DATASETS[state.selectedYear];
         updatePressedYear();
-        renderMeta(rows);
-        renderKpis(rows);
-        renderMonthlyExport(rows);
-        renderTopPorts(rows);
-        renderRiskIncidents(rows);
-        renderPolicyNotes(rows);
-      }
-
-      function getFilteredRows() {
-        if (state.selectedYear === "all") return state.rows;
-        return state.rows.filter((row) => String(row.year) === state.selectedYear);
+        renderMeta(data);
+        renderKpis(data);
+        renderMonthlyExport(data);
+        renderTopPorts(data);
+        renderRiskIncidents(data);
+        renderPolicyNotes(data);
       }
 
       function updatePressedYear() {
@@ -813,27 +857,19 @@
         });
       }
 
-      function renderMeta(rows) {
-        const dates = rows.map((row) => row.dateObj).sort((a, b) => a - b);
-        els.dataRange.textContent = `${formatDate(dates[0])} ~ ${formatDate(dates[dates.length - 1])} · ${formatters.count.format(rows.length)}건`;
+      function renderMeta(data) {
+        els.dataRange.textContent = `${formatDate(data.dateStart)} ~ ${formatDate(data.dateEnd)} · ${formatters.count.format(data.rows)}건`;
       }
 
-      function renderKpis(rows) {
-        const totalCatch = sum(rows, "catch_tons");
-        const totalExport = sum(rows, "export_value_usd");
-        const avgSatisfaction = average(rows, "public_satisfaction_score");
-        const totalIncidents = sum(rows, "safety_incident_count");
-
-        els.totalCatch.textContent = formatters.tons.format(totalCatch);
-        els.totalExport.textContent = formatUsdShort(totalExport);
-        els.avgSatisfaction.textContent = formatters.score.format(avgSatisfaction);
-        els.totalIncidents.textContent = formatters.count.format(totalIncidents);
+      function renderKpis(data) {
+        els.totalCatch.textContent = formatters.tons.format(data.totalCatch);
+        els.totalExport.textContent = formatUsdShort(data.totalExport);
+        els.avgSatisfaction.textContent = formatters.score.format(data.avgSatisfaction);
+        els.totalIncidents.textContent = formatters.count.format(data.totalIncidents);
       }
 
-      function renderTopPorts(rows) {
-        const topPorts = groupSum(rows, (row) => row.port_ko || row.port_en, "landing_value_usd")
-          .sort((a, b) => b.value - a.value)
-          .slice(0, 5);
+      function renderTopPorts(data) {
+        const topPorts = data.topPorts;
         const max = Math.max(...topPorts.map((item) => item.value), 1);
         const chartHeight = 280;
         const rowGap = 42;
@@ -861,8 +897,8 @@
         `;
       }
 
-      function renderMonthlyExport(rows) {
-        const monthly = groupSum(rows, (row) => row.ym, "export_value_usd").sort((a, b) => a.key.localeCompare(b.key));
+      function renderMonthlyExport(data) {
+        const monthly = data.monthly;
         const max = Math.max(...monthly.map((item) => item.value), 1);
         const peak = monthly.reduce((best, item) => (item.value > best.value ? item : best), monthly[0]);
         els.exportPeak.textContent = `${peak.key} 최고 ${formatUsdShort(peak.value)}`;
@@ -919,19 +955,19 @@
         `;
       }
 
-      function renderRiskIncidents(rows) {
+      function renderRiskIncidents(data) {
         const order = [
           { key: "Low", label: "낮음", className: "bar-low" },
           { key: "Medium", label: "보통", className: "bar-medium" },
           { key: "High", label: "높음", className: "bar-high" },
         ];
         const grouped = order.map((risk) => {
-          const riskRows = rows.filter((row) => row.weather_risk_level === risk.key);
+          const riskData = data.risk.find((item) => item.key === risk.key) || { value: 0, rows: 0, rate: 0 };
           return {
             ...risk,
-            value: sum(riskRows, "safety_incident_count"),
-            rows: riskRows.length,
-            rate: riskRows.length ? sum(riskRows, "safety_incident_count") / riskRows.length : 0,
+            value: riskData.value,
+            rows: riskData.rows,
+            rate: riskData.rate,
           };
         });
         const max = Math.max(...grouped.map((item) => item.value), 1);
@@ -967,16 +1003,10 @@
         `;
       }
 
-      function renderPolicyNotes(rows) {
-        const totalLanding = sum(rows, "landing_value_usd");
-        const topPort = groupSum(rows, (row) => row.port_ko || row.port_en, "landing_value_usd").sort((a, b) => b.value - a.value)[0];
-        const topSpecies = groupSum(rows, (row) => row.species_ko, "export_value_usd").sort((a, b) => b.value - a.value)[0];
-        const riskCounts = groupSum(rows, (row) => row.weather_risk_level, "safety_incident_count").sort((a, b) => b.value - a.value);
-        const topRisk = riskCounts[0];
-        const portShare = totalLanding ? topPort.value / totalLanding : 0;
-
+      function renderPolicyNotes(data) {
+        const { topPort, topSpecies, topRisk } = data.notes;
         els.policyNotes.innerHTML = [
-          `${topPort.key} 위판금액이 ${formatUsdShort(topPort.value)}로 가장 크며, 전체의 ${formatters.percent.format(portShare)}를 차지합니다.`,
+          `${topPort.key} 위판금액이 ${formatUsdShort(topPort.value)}로 가장 크며, 전체의 ${formatters.percent.format(topPort.share)}를 차지합니다.`,
           `${topSpecies.key} 수출액이 ${formatUsdShort(topSpecies.value)}로 어종 중 가장 큽니다.`,
           `${riskLabel(topRisk.key)} 기상위험 구간에서 안전사고가 ${formatters.count.format(topRisk.value)}건으로 가장 많습니다.`,
         ]
@@ -992,29 +1022,13 @@
         `;
       }
 
-      function groupSum(rows, keyGetter, valueField) {
-        const map = new Map();
-        rows.forEach((row) => {
-          const key = keyGetter(row);
-          map.set(key, (map.get(key) || 0) + Number(row[valueField] || 0));
-        });
-        return [...map.entries()].map(([key, value]) => ({ key, value }));
-      }
-
-      function sum(rows, field) {
-        return rows.reduce((total, row) => total + Number(row[field] || 0), 0);
-      }
-
-      function average(rows, field) {
-        return rows.length ? sum(rows, field) / rows.length : 0;
-      }
-
       function formatDate(date) {
+        const dateValue = typeof date === "string" ? new Date(`${date}T00:00:00`) : date;
         return new Intl.DateTimeFormat("ko-KR", {
           year: "numeric",
           month: "2-digit",
           day: "2-digit",
-        }).format(date);
+        }).format(dateValue);
       }
 
       function formatUsdShort(value) {
